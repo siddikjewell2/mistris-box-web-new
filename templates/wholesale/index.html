@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Hero Section -->
+    <div class="bg-primary text-white text-center py-5 mb-4 rounded">
+        <h1>🏭 Wholesale Platform</h1>
+        <p>Buy products at wholesale price | MOQ: 10 pieces</p>
+    </div>
+
+    <!-- Products Section -->
+    <h2 class="text-center mb-4">✨ Featured Products</h2>
+    
+    {% if featured_products %}
+        <div class="row">
+            {% for product in featured_products %}
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if product.main_image %}
+                        <img src="{{ product.main_image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 180px; object-fit: cover;">
+                    {% else %}
+                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 180px;">
+                            <span>📦 No Image</span>
+                        </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.name|truncatechars:35 }}</h5>
+                        <p class="card-text text-muted small">
+                            <strong>Supplier:</strong> {{ product.supplier.company_name|truncatechars:20 }}
+                        </p>
+                        <p><strong>MOQ:</strong> {{ product.moq }} {{ product.get_unit_display }}</p>
+                        <a href="{% url 'wholesale_product_detail' product.slug %}" class="btn btn-sm btn-info w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-warning text-center">
+            <h4>⚠️ No Products Available</h4>
+            <p>Please add products from the admin panel:</p>
+            <a href="/admin/wholesale/wholesaleproduct/add/" class="btn btn-primary">➕ Add Product</a>
+        </div>
+    {% endif %}
+
+    <!-- Total Products Count -->
+    {% if total_products > 0 %}
+    <div class="text-center mt-4">
+        <p class="text-muted">Total Products: <strong>{{ total_products }}</strong></p>
+        <a href="{% url 'wholesale_product_list' %}" class="btn btn-outline-primary">View All Products →</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+﻿{% extends "admin/change_list.html" %}
+
+{% block object-tools %}
+    <div style="padding: 15px; margin-bottom: 20px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 5px;">
+        <h3 style="margin-top: 0; color: #e74c3c;">🚀 Auto Import Product from URL</h3>
+        <form action="scrape-and-add/" method="POST" style="display: flex; gap: 10px; flex-wrap: wrap;">
+            {% csrf_token %}
+            <input type="url" name="product_url" placeholder="Enter product URL (e.g., https://www.dearbd.com/product/...)" 
+                   style="flex-grow: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px;" required>
+            <button type="submit" style="background: #e74c3c; color: white; border: none; padding: 10px 25px; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                🔄 Import Product
+            </button>
+        </form>
+        <small style="color: #666; display: block; margin-top: 8px;">💡 Supports: DearBD, Alibaba, Daraz, and other e-commerce sites</small>
+    </div>
+    {{ block.super }}
+{% endblock %}

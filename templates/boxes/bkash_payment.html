@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h3>💰 bKash পেমেন্ট</h3>
+            </div>
+            <div class="card-body">
+                <p><strong>অর্ডার নম্বর:</strong> {{ order.order_number }}</p>
+                <p><strong>পরিমাণ:</strong> ৳{{ order.total_price }}</p>
+                <p><strong>bKash নম্বর:</strong> <span class="text-danger">017XXXXXXXX</span></p>
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="text" name="transaction_id" class="form-control mb-3" placeholder="ট্রানজেকশন আইডি" required>
+                    <button type="submit" class="btn btn-success w-100">✅ কনফার্ম করুন</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

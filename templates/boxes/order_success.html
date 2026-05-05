@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="alert alert-success text-center">
+    <h1>🎉 অর্ডার সম্পন্ন!</h1>
+    <p>অর্ডার নম্বর: <strong>{{ order.order_number }}</strong></p>
+    <a href="{% url 'home' %}" class="btn btn-primary">হোম পেজে ফিরে যান</a>
+</div>
+{% endblock %}

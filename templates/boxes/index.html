@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero bg-info text-white text-center py-5 mb-4">
+    <h1>🏭 হোলসেল প্ল্যাটফর্ম</h1>
+    <p>পাইকারি দরে পণ্য কিনুন | MOQ: ১০ পিস থেকে শুরু</p>
+</div>
+
+<h2 class="text-center mb-4">✨ ফিচার্ড পণ্য</h2>
+<div class="row">
+    {% for product in featured_products %}
+    <div class="col-md-3 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5>{{ product.name }}</h5>
+                <p>MOQ: {{ product.moq }} {{ product.unit }}</p>
+                <a href="{% url 'wholesale_product_detail' product.slug %}" class="btn btn-info">বিস্তারিত</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-center">কোনো পণ্য নেই। অ্যাডমিন প্যানেলে যোগ করুন।</p>
+    {% endfor %}
+</div>
+{% endblock %}

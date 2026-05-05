@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>🏢 Verified Suppliers</h2>
+    <div class="row">
+        {% for supplier in suppliers %}
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>{{ supplier.company_name }}</h5>
+                    <p><strong>Location:</strong> {{ supplier.city }}, {{ supplier.country }}</p>
+                    <a href="{% url 'supplier_detail' supplier.id %}" class="btn btn-outline-info">View Products</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No suppliers found.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ supplier.company_name }}</h2>
+    <p>Location: {{ supplier.city }}, {{ supplier.country }}</p>
+    <p>Phone: {{ supplier.phone }}</p>
+    
+    <h3 class="mt-4">Products from this supplier</h3>
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-3 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>{{ product.name }}</h5>
+                    <a href="{% url 'wholesale_product_detail' product.slug %}" class="btn btn-sm btn-info">View</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No products from this supplier.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-primary text-white text-center py-5 mb-4 rounded">
+    <h1>🎁 Mystery Box</h1>
+    <p>10 surprise items starting from ৳999!</p>
+</div>
+
+<h2 class="text-center mb-4">🔥 Popular Boxes</h2>
+<div class="row">
+    {% for box in boxes %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            {% if box.image %}
+                <img src="{{ box.image.url }}" class="card-img-top" alt="{{ box.name }}" style="height: 200px; object-fit: cover;">
+            {% else %}
+                <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <span>🎁 {{ box.name }}</span>
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ box.name }}</h5>
+                <p class="card-text">{{ box.description|truncatewords:15 }}</p>
+                <h4 class="text-danger">৳{{ box.price }}</h4>
+                <a href="{% url 'box_detail' box.slug %}" class="btn btn-danger">Order Now</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-center">No boxes available. Add from admin panel.</p>
+    {% endfor %}
+</div>
+{% endblock %}
